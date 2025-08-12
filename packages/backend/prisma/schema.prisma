@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id String @id @default(ulid())
+  title String
+  description String?
+  points Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime?
+  //Relationships
+  status TaskStatus @relation(fields: [statusId], references: [id])
+  statusId String
+  epic Epic? @relation(fields: [epicId], references: [id])
+  epicId String?
+  type TaskType @relation(fields: [typeId], references: [id])
+  typeId String
+}
+
+model TaskStatus {
+  id String @id @default(ulid())
+  title String @unique
+  tasks Task[]
+}
+
+model Epic {
+  id String @id @default(ulid())
+  title String
+  tasks Task[]
+}
+
+model TaskType {
+  id String @id @default(ulid())
+  title String @unique
+  tasks Task[]
+}
