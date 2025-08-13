@@ -1,9 +1,11 @@
 import Fastify from 'fastify'
-import prismaPlugin from './plugins/prisma-plugin.js'
+import prismaPlugin from './plugins/prisma.plugin.js'
+import zodPlugin from './plugins/zod.plugin.js'
 
 const server = Fastify()
 
 server.register(prismaPlugin)
+server.register(zodPlugin)
 
 server.get('/', (_request, reply) => {
   reply.send({ message: 'Hello world!' })
