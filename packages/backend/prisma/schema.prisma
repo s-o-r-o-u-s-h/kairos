@@ -30,6 +30,7 @@ model Task {
 model TaskStatus {
   id String @id @default(ulid())
   title String @unique
+  priority Int
   tasks Task[]
 }
 

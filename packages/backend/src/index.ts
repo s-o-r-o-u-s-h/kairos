@@ -2,12 +2,14 @@ import Fastify from 'fastify'
 import prismaPlugin from './plugins/prisma.plugin.js'
 import zodPlugin from './plugins/zod.plugin.js'
 import { epicRoutes } from './routes/epic.routes.js'
+import { taskStatusRoutes } from './routes/task-status.routes.js'
 
 const server = Fastify()
 
 server.register(prismaPlugin)
 server.register(zodPlugin)
 server.register(epicRoutes, { prefix: '/epics' })
+server.register(taskStatusRoutes, { prefix: '/task-statuses' })
 
 server.get('/', (_request, reply) => {
   reply.send({ message: 'Hello world!' })
