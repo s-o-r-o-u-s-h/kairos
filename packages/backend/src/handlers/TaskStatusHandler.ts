@@ -13,7 +13,7 @@ type TaskStatusRequestParam = {
 export class TaskStatusHandler {
   constructor(private server: FastifyInstance) {}
 
-  getAllStatuses = async () => {
+  getManyStatuses = async () => {
     const taskStatuses = await this.server.prisma.taskStatus.findMany()
     return taskStatuses
   }

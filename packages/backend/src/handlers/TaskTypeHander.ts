@@ -13,7 +13,7 @@ type TaskTypeRequestParam = {
 export class TaskTypeHandler {
   constructor(private server: FastifyInstance) {}
 
-  getAllTypes = async () => {
+  getManyTypes = async () => {
     const taskTypes = await this.server.prisma.taskType.findMany()
     return taskTypes
   }
