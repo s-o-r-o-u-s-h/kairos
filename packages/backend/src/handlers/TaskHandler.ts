@@ -1,5 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
-import type { Task } from '../schemas/index.js'
+import type { Task, TasksFilters } from '../schemas/index.js'
 
 type TaskRequestParam = {
   Params: {
@@ -11,11 +11,22 @@ type TaskRequestBody = {
   Body: Task
 }
 
+type TaskRequestFilters = {
+  Querystring: TasksFilters
+}
+
 export class TaskHandler {
   constructor(private server: FastifyInstance) {}
 
-  getManyTasks = async () => {
-    const tasks = await this.server.prisma.task.findMany()
+  getManyTasks = async (request: FastifyRequest<TaskRequestFilters>) => {
+    const { epicId, typeId } = request.query
+    const where: { epicId?: string; typeId?: string } = {}
+    if (epicId) where.epicId = epicId
+    if (typeId) where.typeId = typeId
+
+    const tasks = await this.server.prisma.task.findMany({
+      where,
+    })
     return tasks
   }
 
