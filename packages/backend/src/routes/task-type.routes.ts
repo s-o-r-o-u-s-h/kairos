@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify'
-import { TaskTypeHandler } from '../handlers/TaskTypeHander.js'
+import { TaskTypeHandler } from '../handlers/TaskTypeHandler.js'
 import { taskTypeSchema } from '../schemas/task-type.schema.js'
 
 export function taskTypeRoutes(server: FastifyInstance) {

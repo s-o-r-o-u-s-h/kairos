@@ -1,5 +1,8 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { Task, TasksFilters } from '../schemas/index.js'
+import type { EpicHandler } from './EpicHandler.js'
+import type { TaskTypeHandler } from './TaskTypeHandler.js'
+import type { TaskStatusHandler } from './TaskStatusHandler.js'
 
 type TaskRequestParam = {
   Params: {
@@ -16,7 +19,12 @@ type TaskRequestFilters = {
 }
 
 export class TaskHandler {
-  constructor(private server: FastifyInstance) {}
+  constructor(
+    private server: FastifyInstance,
+    private epicHandler: EpicHandler,
+    private taskTypes: TaskTypeHandler,
+    private taskStatuses: TaskStatusHandler,
+  ) {}
 
   getManyTasks = async (request: FastifyRequest<TaskRequestFilters>) => {
     const { epicId, typeId } = request.query
@@ -78,5 +86,13 @@ export class TaskHandler {
     })
 
     return task
+  }
+
+  getFormOptions = async () => {
+    const epics = await this.epicHandler.getManyEpics()
+    const taskTypes = await this.taskTypes.getManyTypes()
+    const taskStatuses = await this.taskStatuses.getManyStatuses()
+
+    return { epics, taskStatuses, taskTypes }
   }
 }
