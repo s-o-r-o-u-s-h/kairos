@@ -1,11 +1,31 @@
 import Fastify from 'fastify'
+import cors from '@fastify/cors'
 import prismaPlugin from './plugins/prisma.plugin.js'
 import zodPlugin from './plugins/zod.plugin.js'
 import { epicRoutes, taskStatusRoutes, taskRoutes, taskTypeRoutes } from './routes/index.js'
 import errorHandlingPlugin from './plugins/error-handler/error-handler.plugin.js'
 
-const server = Fastify()
+const server = Fastify({
+  logger: {
+    transport: { target: '@fastify/one-line-logger' },
+  },
+})
 
+server.register(cors, {
+  origin: (origin, cb) => {
+    if (origin) {
+      const { hostname } = new URL(origin)
+      if (hostname === 'localhost') {
+        cb(null, true)
+        return
+      }
+      cb(new Error('Not Allowed'), false)
+    } else {
+      cb(null, true)
+    }
+  },
+  credentials: true,
+})
 server.register(prismaPlugin)
 server.register(zodPlugin)
 server.register(errorHandlingPlugin)

@@ -5,8 +5,10 @@ import { NotFoundError } from './custom-errors.js'
 const errorHandlingPlugin = fp(async (server) => {
   const timestamp = new Date().toISOString()
 
-  server.setErrorHandler(async (error, _request, reply) => {
+  server.setErrorHandler(async (error, request, reply) => {
     const finalError = handleError(error)
+
+    server.log.error(`${request.method} ${request.url} - ${finalError.statusCode} ${finalError.message}`)
 
     return reply
       .code(finalError.statusCode)
