@@ -2,11 +2,13 @@ import Fastify from 'fastify'
 import prismaPlugin from './plugins/prisma.plugin.js'
 import zodPlugin from './plugins/zod.plugin.js'
 import { epicRoutes, taskStatusRoutes, taskRoutes, taskTypeRoutes } from './routes/index.js'
+import errorHandlingPlugin from './plugins/error-handler/error-handler.plugin.js'
 
 const server = Fastify()
 
 server.register(prismaPlugin)
 server.register(zodPlugin)
+server.register(errorHandlingPlugin)
 server.register(epicRoutes, { prefix: '/epics' })
 server.register(taskStatusRoutes, { prefix: '/task-statuses' })
 server.register(taskTypeRoutes, { prefix: '/task-types' })

@@ -1,6 +1,5 @@
-import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { TaskStatus } from '../schemas/index.js'
-import { Prisma } from '../../generated/prisma/index.js'
 
 type TaskStatusRequestBody = {
   Body: TaskStatus
@@ -45,23 +44,13 @@ export class TaskStatusHandler {
     return updatedTaskStatus
   }
 
-  deleteTaskStatus = async (request: FastifyRequest<TaskStatusRequestParam>, reply: FastifyReply) => {
-    try {
-      const taskStatus = await this.server.prisma.taskStatus.delete({
-        where: {
-          id: request.params.id,
-        },
-      })
+  deleteTaskStatus = async (request: FastifyRequest<TaskStatusRequestParam>) => {
+    const taskStatus = await this.server.prisma.taskStatus.delete({
+      where: {
+        id: request.params.id,
+      },
+    })
 
-      return taskStatus
-    } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2003') {
-          return reply.code(409).send({ message: error.message, meta: error.meta })
-        }
-      }
-
-      throw error
-    }
+    return taskStatus
   }
 }

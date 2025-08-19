@@ -1,6 +1,5 @@
-import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
+import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { TaskType } from '../schemas/index.js'
-import { Prisma } from '../../generated/prisma/index.js'
 
 type TaskTypeRequestBody = {
   Body: TaskType
@@ -39,23 +38,13 @@ export class TaskTypeHandler {
     return updatedTaskType
   }
 
-  deleteTaskType = async (request: FastifyRequest<TaskTypeRequestParam>, reply: FastifyReply) => {
-    try {
-      const taskType = await this.server.prisma.taskType.delete({
-        where: {
-          id: request.params.id,
-        },
-      })
+  deleteTaskType = async (request: FastifyRequest<TaskTypeRequestParam>) => {
+    const taskType = await this.server.prisma.taskType.delete({
+      where: {
+        id: request.params.id,
+      },
+    })
 
-      return taskType
-    } catch (error) {
-      if (error instanceof Prisma.PrismaClientKnownRequestError) {
-        if (error.code === 'P2003') {
-          return reply.code(409).send({ message: error.message, meta: error.meta })
-        }
-      }
-
-      throw error
-    }
+    return taskType
   }
 }
