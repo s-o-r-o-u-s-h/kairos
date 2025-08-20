@@ -18,6 +18,8 @@ const errorHandlingPlugin = fp(async (server) => {
   server.setNotFoundHandler(async (request, reply) => {
     const error = new NotFoundError(request.url)
 
+    server.log.error(`${request.method} ${request.url} - ${error.statusCode} ${error.message}`)
+
     return reply.code(error.statusCode).send({
       statusCode: error.statusCode,
       error: error.message,
