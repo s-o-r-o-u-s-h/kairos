@@ -36,3 +36,9 @@ export class ValidationError extends AppError {
     super(message, 400, context)
   }
 }
+
+export class TooManyRequestsError extends AppError {
+  constructor(message = 'Too Many Requests') {
+    super(message, 429)
+  }
+}

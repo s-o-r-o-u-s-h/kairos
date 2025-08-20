@@ -1,7 +1,14 @@
 import type { FastifyError } from 'fastify'
 import { Prisma } from '../../../generated/prisma/index.js'
 import { ZodError } from 'zod'
-import { AppError, ConflictError, InternalError, NotFoundError, ValidationError } from './custom-errors.js'
+import {
+  AppError,
+  ConflictError,
+  InternalError,
+  NotFoundError,
+  TooManyRequestsError,
+  ValidationError,
+} from './custom-errors.js'
 
 export function handleError(error: FastifyError): AppError {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
@@ -22,6 +29,10 @@ export function handleError(error: FastifyError): AppError {
       'Validation failed',
       error.issues.map((issue) => ({ message: issue.message, path: issue.path })),
     )
+  }
+
+  if (error.statusCode === 429) {
+    return new TooManyRequestsError()
   }
 
   return new InternalError()
