@@ -9,6 +9,9 @@
     "dev": "tsc --noEmit && tsx watch src/index.ts",
     "build": "tsc -p tsconfig.json"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
