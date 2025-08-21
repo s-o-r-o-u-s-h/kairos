@@ -12,6 +12,8 @@ const taskSchema = z.object({
 const tasksFiltersSchema = z.object({
   epicId: z.string().optional(),
   typeId: z.string().optional(),
+  title: z.string().optional(),
+  description: z.string().optional(),
 })
 
 const updateTaskSchema = taskSchema.partial()
