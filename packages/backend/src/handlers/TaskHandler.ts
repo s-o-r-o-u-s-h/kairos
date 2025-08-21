@@ -3,6 +3,7 @@ import type { Task, TasksFilters } from '../schemas/index.js'
 import type { EpicHandler } from './EpicHandler.js'
 import type { TaskTypeHandler } from './TaskTypeHandler.js'
 import type { TaskStatusHandler } from './TaskStatusHandler.js'
+import type { Prisma } from '../../generated/prisma/index.js'
 
 type TaskRequestParam = {
   Params: {
@@ -27,10 +28,12 @@ export class TaskHandler {
   ) {}
 
   getManyTasks = async (request: FastifyRequest<TaskRequestFilters>) => {
-    const { epicId, typeId } = request.query
-    const where: { epicId?: string; typeId?: string } = {}
+    const { epicId, typeId, title, description } = request.query
+    const where: Prisma.TaskWhereInput = {}
     if (epicId) where.epicId = epicId
     if (typeId) where.typeId = typeId
+    if (title) where.title = { contains: title }
+    if (description) where.description = { contains: description }
 
     const tasks = await this.server.prisma.task.findMany({
       where,
