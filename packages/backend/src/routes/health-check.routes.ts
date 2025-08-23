@@ -1,3 +1,4 @@
+import env from '../env.js'
 import type { FastifyInstance } from 'fastify'
 
 export function healthCheckRoutes(server: FastifyInstance) {
@@ -6,8 +7,8 @@ export function healthCheckRoutes(server: FastifyInstance) {
     {
       config: {
         rateLimit: {
-          max: 2,
-          timeWindow: '1 minute',
+          max: env.HEALTH_MAX_REQUESTS,
+          timeWindow: env.HEALTH_TIME_WINDOW,
         },
       },
     },

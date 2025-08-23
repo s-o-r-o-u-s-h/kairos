@@ -1,3 +1,4 @@
+import env from './env.js'
 import Fastify from 'fastify'
 import cors from '@fastify/cors'
 import rateLimit from '@fastify/rate-limit'
@@ -29,8 +30,8 @@ server.register(cors, {
   credentials: true,
 })
 server.register(rateLimit, {
-  max: 10,
-  timeWindow: '1 minute',
+  max: env.MAX_REQUESTS,
+  timeWindow: env.TIME_WINDOW,
 })
 server.register(prismaPlugin)
 server.register(zodPlugin)
@@ -45,7 +46,7 @@ server.get('/', (_request, reply) => {
   reply.send({ message: 'Hello world!' })
 })
 
-const start = async function (port = 8080) {
+const start = async function (port: number) {
   try {
     await server.listen({ host: '0.0.0.0', port })
     console.log(`Server started listening at ${port}`)
@@ -57,4 +58,4 @@ const start = async function (port = 8080) {
   }
 }
 
-start()
+start(env.PORT)
