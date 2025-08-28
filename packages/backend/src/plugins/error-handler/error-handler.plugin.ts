@@ -8,6 +8,7 @@ const errorHandlingPlugin = fp(async (server) => {
   server.setErrorHandler(async (error, request, reply) => {
     const finalError = handleError(error)
 
+    console.log(error)
     server.log.error(`${request.method} ${request.url} - ${finalError.statusCode} ${finalError.message}`)
 
     return reply

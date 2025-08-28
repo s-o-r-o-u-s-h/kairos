@@ -1,0 +1,13 @@
+name: kairos
+
+services:
+  backend:
+    build:
+      context: .
+    ports:
+      - '${PORT}:${PORT}'
+    volumes:
+      - kairos-data:/app/packages/backend/data
+
+volumes:
+  kairos-data:

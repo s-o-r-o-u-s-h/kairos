@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import { envSchema } from './schemas/env.schema.js'
 
-dotenv.config()
+dotenv.config({ path: '../../.env' })
 
 const parsed = envSchema.safeParse(process.env)
 

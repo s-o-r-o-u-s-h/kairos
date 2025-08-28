@@ -1,0 +1,9 @@
+**/node_modules
+**/.env
+**/git
+**/*.db
+**/dist
+**/generated
+**/README.md
+**/.vscode
+**/.idea
