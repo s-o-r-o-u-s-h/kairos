@@ -7,7 +7,7 @@ services:
     ports:
       - '${PORT}:${PORT}'
     volumes:
-      - kairos-data:/app/packages/backend/data
+      - kairos-data:/app/packages/database/data
 
 volumes:
   kairos-data:

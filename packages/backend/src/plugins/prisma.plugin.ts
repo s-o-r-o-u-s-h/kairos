@@ -1,6 +1,6 @@
 import fp from 'fastify-plugin'
 import type { FastifyPluginAsync } from 'fastify'
-import { PrismaClient } from '../../generated/prisma/index.js'
+import { prisma, PrismaClient } from '@kairos/database'
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -9,8 +9,6 @@ declare module 'fastify' {
 }
 
 const prismaPlugin: FastifyPluginAsync = fp(async (server, _options) => {
-  const prisma = new PrismaClient()
-
   await prisma.$connect()
 
   server.decorate('prisma', prisma)

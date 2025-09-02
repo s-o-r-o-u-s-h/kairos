@@ -3,7 +3,7 @@ import type { Task, TasksFilters } from '../schemas/index.js'
 import type { EpicHandler } from './EpicHandler.js'
 import type { TaskTypeHandler } from './TaskTypeHandler.js'
 import type { TaskStatusHandler } from './TaskStatusHandler.js'
-import type { Prisma } from '../../generated/prisma/index.js'
+import type { Prisma } from '@kairos/database'
 
 type TaskRequestParam = {
   Params: {

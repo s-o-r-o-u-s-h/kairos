@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:backend": "pnpm --filter @kairos/backend run build",
+    "start:backend": "pnpm --filter @kairos/backend run start"
   },
   "engines": {
     "node": ">=22",

@@ -1,5 +1,5 @@
 import type { FastifyError } from 'fastify'
-import { Prisma } from '../../../generated/prisma/index.js'
+import { Prisma } from '@kairos/database'
 import { ZodError } from 'zod'
 import {
   AppError,
